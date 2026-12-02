@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 TII (SSRC) and the Ghaf contributors
+# SPDX-License-Identifier: Apache-2.0
+
+name: Open outside-author test PR
+
+on:
+  push:
+    branches:
+      - test/fork-pr-authorization-outside-author
+
+permissions: {}
+
+jobs:
+  open-test-pr:
+    if: github.repository == 'henrirosten/ghaf'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Open a test PR as the GitHub Actions bot
+        run: |
+          gh api --method POST repos/henrirosten/ghaf/pulls \
+            --field base=test/fork-pr-authorization-outside-author \
+            --field head=tiiuae:main \
+            --field title='test(ci): check approval for an outside author' \
+            --field body='Verify that reopening an outside author PR still requires approval.' \
+            --jq .html_url
+        env:
+          GH_TOKEN: ${{ github.token }}
