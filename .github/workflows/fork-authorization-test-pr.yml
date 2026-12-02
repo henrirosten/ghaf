@@ -24,6 +24,7 @@ jobs:
             --field head=tiiuae:main \
             --field title='test(ci): check approval for an outside author' \
             --field body='Verify that reopening an outside author PR still requires approval.' \
+            --field maintainer_can_modify=false \
             --jq .html_url
         env:
           GH_TOKEN: ${{ github.token }}
